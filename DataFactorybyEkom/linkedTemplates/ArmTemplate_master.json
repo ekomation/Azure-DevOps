@@ -1,0 +1,112 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Data Factory name",
+			"defaultValue": "DataFactorybyEkom"
+		},
+		"azureDataLake_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'azureDataLake'"
+		},
+		"csvConnector_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'csvConnector'"
+		},
+		"linkedserviceDL_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'linkedserviceDL'"
+		},
+		"onPrempt_ls_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'onPrempt_ls'"
+		},
+		"azureDataLake_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://ekomonpremptstorage.dfs.core.windows.net/"
+		},
+		"csvConnector_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://storagebyekom.dfs.core.windows.net/"
+		},
+		"gitcovidservice_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://raw.githubusercontent.com"
+		},
+		"linkedserviceDL_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://storagebyekom.dfs.core.windows.net/"
+		},
+		"onPrempt_ls_properties_typeProperties_host": {
+			"type": "string",
+			"defaultValue": "C:\\onPremptfiles"
+		},
+		"onPrempt_ls_properties_typeProperties_userId": {
+			"type": "string",
+			"defaultValue": "0xekom"
+		},
+		"containerUri": {
+			"type": "string",
+			"metadata": "URI to storage account containing linked ARM templates"
+		},
+		"containerSasToken": {
+			"type": "string",
+			"metadata": "Sas token to storage account containing linked ARM templates"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "DataFactorybyEkom_ArmTemplate_0",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_0.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"azureDataLake_accountKey": {
+						"value": "[parameters('azureDataLake_accountKey')]"
+					},
+					"csvConnector_accountKey": {
+						"value": "[parameters('csvConnector_accountKey')]"
+					},
+					"linkedserviceDL_accountKey": {
+						"value": "[parameters('linkedserviceDL_accountKey')]"
+					},
+					"onPrempt_ls_password": {
+						"value": "[parameters('onPrempt_ls_password')]"
+					},
+					"azureDataLake_properties_typeProperties_url": {
+						"value": "[parameters('azureDataLake_properties_typeProperties_url')]"
+					},
+					"csvConnector_properties_typeProperties_url": {
+						"value": "[parameters('csvConnector_properties_typeProperties_url')]"
+					},
+					"gitcovidservice_properties_typeProperties_url": {
+						"value": "[parameters('gitcovidservice_properties_typeProperties_url')]"
+					},
+					"linkedserviceDL_properties_typeProperties_url": {
+						"value": "[parameters('linkedserviceDL_properties_typeProperties_url')]"
+					},
+					"onPrempt_ls_properties_typeProperties_host": {
+						"value": "[parameters('onPrempt_ls_properties_typeProperties_host')]"
+					},
+					"onPrempt_ls_properties_typeProperties_userId": {
+						"value": "[parameters('onPrempt_ls_properties_typeProperties_userId')]"
+					}
+				}
+			},
+			"dependsOn": []
+		}
+	]
+}
