@@ -1,0 +1,15 @@
+{
+	"name": "DataFactorybyEkom",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true
+		}
+	},
+	"location": "uaenorth",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "475cfc26-e833-4713-a487-ddedc8343f33",
+		"tenantId": "4b18ab9a-3765-4abe-ac7c-0e0d398afd4f"
+	}
+}

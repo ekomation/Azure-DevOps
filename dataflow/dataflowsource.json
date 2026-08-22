@@ -1,0 +1,86 @@
+{
+	"name": "dataflowsource",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "myDataflowDs",
+						"type": "DatasetReference"
+					},
+					"name": "source1"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "OthersDataFlowSet",
+						"type": "DatasetReference"
+					},
+					"name": "myOthersDestination"
+				}
+			],
+			"transformations": [
+				{
+					"name": "selectedColumns"
+				},
+				{
+					"name": "filteredRows"
+				},
+				{
+					"name": "neighborhood"
+				},
+				{
+					"name": "aggregatedNeighborhood"
+				},
+				{
+					"name": "aggregateOfRoomLocation"
+				},
+				{
+					"name": "InsertWhen"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          number_of_rooms as short,",
+				"          number_of_bathrooms as short,",
+				"          sqft as short,",
+				"          location as string,",
+				"          days_on_market as short,",
+				"          neighborhood as string,",
+				"          rental_price as double",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> source1",
+				"source1 select(mapColumn(",
+				"          number_of_rooms,",
+				"          sqft,",
+				"          location,",
+				"          days_on_market,",
+				"          neighborhood,",
+				"          rental_price",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> selectedColumns",
+				"selectedColumns filter(number_of_rooms > 0) ~> filteredRows",
+				"filteredRows split(neighborhood == \"downtown\",",
+				"     neighborhood == \"westbrae\",",
+				"     disjoint: false) ~> neighborhood@(downtownNeighbourhood, westbraeNeighbourhood, others)",
+				"neighborhood@others aggregate(groupBy(location),",
+				"     number_of_rooms = sum(number_of_rooms)) ~> aggregatedNeighborhood",
+				"neighborhood@downtownNeighbourhood aggregate(groupBy(neighborhood),",
+				"     number_of_rooms = sum(number_of_rooms)) ~> aggregateOfRoomLocation",
+				"aggregatedNeighborhood alterRow(insertIf('ekom'=='ekom')) ~> InsertWhen",
+				"InsertWhen sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> myOthersDestination"
+			]
+		}
+	}
+}

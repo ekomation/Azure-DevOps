@@ -1,0 +1,25 @@
+{
+	"name": "OnPrempParquet",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "azureDataLake",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "parquetFile.parquet",
+				"folderPath": "parquet_folder",
+				"fileSystem": "onpremptdestination"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": []
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

@@ -1,0 +1,6 @@
+{
+	"name": "Ekom-self-hosted",
+	"properties": {
+		"type": "SelfHosted"
+	}
+}

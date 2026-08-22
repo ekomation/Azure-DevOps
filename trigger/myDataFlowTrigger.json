@@ -1,0 +1,25 @@
+{
+	"name": "myDataFlowTrigger",
+	"properties": {
+		"annotations": [],
+		"runtimeState": "Started",
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "dataflow",
+					"type": "PipelineReference"
+				}
+			}
+		],
+		"type": "ScheduleTrigger",
+		"typeProperties": {
+			"recurrence": {
+				"frequency": "Minute",
+				"interval": 20,
+				"startTime": "2026-08-19T09:50:00",
+				"endTime": "2026-08-19T10:55:00",
+				"timeZone": "GMT Standard Time"
+			}
+		}
+	}
+}

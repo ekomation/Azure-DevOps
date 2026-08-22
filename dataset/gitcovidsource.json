@@ -1,0 +1,23 @@
+{
+	"name": "gitcovidsource",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "gitcovidservice",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "HttpServerLocation",
+				"relativeUrl": "/ekomation/covid-19-data/refs/heads/master/public/data/owid-covid-data.csv"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": []
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}
